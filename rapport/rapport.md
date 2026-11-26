@@ -69,6 +69,7 @@ Année universitaire 2026-2027 · Décembre 2026
   - [6.2 Ce qui explique la présence d'un kebab](#62-ce-qui-explique-la-présence-dun-kebab)
   - [6.3 Qualité du modèle](#63-qualité-du-modèle)
   - [6.4 Tableaux de bord interactifs](#64-tableaux-de-bord-interactifs)
+  - [6.5 Où implanter un kebab ?](#65-où-implanter-un-kebab-)
 - [7. Retour et recommandations](#7-retour-et-recommandations)
   - [7.1 Difficultés rencontrées](#71-difficultés-rencontrées)
   - [7.2 Pistes d'amélioration](#72-pistes-damélioration)
@@ -182,11 +183,15 @@ industriels, et tout autour s'étendent des communes périurbaines ou rurales.
 > Comment expliquer la répartition spatiale des kebabs dans l'agglomération marseillaise,
 > et cette répartition révèle-t-elle d'autres fractures socio-spatiales du territoire ?
 
+Cette question en appelle une seconde, plus concrète, à laquelle l'étude doit aussi
+répondre : **si l'on voulait ouvrir un kebab dans l'agglomération, où faudrait-il
+l'implanter ?** La réponse fait l'objet de la section 6.5.
+
 ## 1.3 Hypothèses de départ
 
 Cinq hypothèses de travail guident l'étude. Chacune est ensuite traduite en un test
 statistique, formulé par une hypothèse nulle $H_0$ et une hypothèse alternative $H_a$, au
-seuil de signification $\alpha = 5\ \%$. Pour donner d'emblée une vue d'ensemble, le
+seuil de signification $\alpha$ = 5 %. Pour donner d'emblée une vue d'ensemble, le
 résultat obtenu est indiqué sous chaque hypothèse, avec la section où il est démontré.
 
 - **H1.** Les kebabs ne sont pas répartis au hasard : ils se concentrent dans quelques zones,
@@ -544,7 +549,9 @@ kebab le plus proche. Sa loi sous $H_0$ n'a pas d'expression simple : nous la si
 population, et en calculant $\bar D^{(b)}$ pour chacune. La p-valeur est la part des
 simulations au moins aussi regroupées que la réalité :
 
-$$p = \frac{1 + \#\{b : \bar D^{(b)} \le \bar D_{obs}\}}{B + 1}.$$
+$$p = \frac{1 + N_{\le}}{B + 1},$$
+
+où $N_{\le}$ est le nombre de simulations $b$ pour lesquelles $\bar D^{(b)} \le \bar D_{obs}$.
 
 *Tableau 3 : distance moyenne entre un kebab et le kebab le plus proche*
 
@@ -618,7 +625,7 @@ isoler l'effet propre de chacun, nous avons calculé à Marseille des corrélati
 à distance égale du Vieux-Port $z$. La corrélation partielle entre $x$ et $y$ est la
 corrélation qui subsiste une fois retiré ce que chacune doit à $z$ :
 
-$$\rho_{xy \cdot z} = \frac{\rho_{xy} - \rho_{xz}\,\rho_{yz}}{\sqrt{(1-\rho_{xz}^2)(1-\rho_{yz}^2)}}.$$
+$$\rho_{xy \cdot z} = \frac{\rho_{xy} - \rho_{xz} \rho_{yz}}{\sqrt{(1-\rho_{xz}^2)(1-\rho_{yz}^2)}}.$$
 
 Calculées sur les rangs, elles diminuent nettement mais restent
 significatives pour le niveau de vie (-0,12), la pauvreté (0,12), la proximité des gares
@@ -792,7 +799,7 @@ chances doublées, 0,5 des chances divisées par deux. La significativité de ch
 testée par le test de Wald, de $H_0 : \beta_j = 0$ (soit $OR_j = 1$) contre
 $H_a : \beta_j \neq 0$, avec la statistique $W = \hat\beta_j / \widehat{se}(\hat\beta_j)$, qui
 suit une loi normale centrée réduite sous $H_0$. L'intervalle de confiance à 95 % de l'odds
-ratio est $\exp\left(\hat\beta_j \pm 1{,}96\,\widehat{se}(\hat\beta_j)\right)$.
+ratio est $\exp\left(\hat\beta_j \pm 1{,}96 \times \widehat{se}(\hat\beta_j)\right)$.
 
 ## 6.2 Ce qui explique la présence d'un kebab
 
@@ -918,6 +925,47 @@ d'elles rejoue la simulation de Monte-Carlo, en déplaçant les 144 kebabs au ha
 population : sur 1 000 tirages, la distance médiane à une station va de 960 à 1 870 m, contre
 327 m pour les vrais kebabs. L'annexe D présente cette scène.
 
+## 6.5 Où implanter un kebab ?
+
+Le modèle permet de répondre à la question pratique posée en introduction. Il décrit les
+emplacements où les kebabs se trouvent aujourd'hui ; il indique donc où un nouveau kebab
+trouverait le même environnement que ceux qui existent déjà.
+
+**Le profil de l'emplacement idéal.** D'après les sections 5 et 6, un kebab a le plus de
+chances de se trouver dans un carreau qui réunit cinq conditions :
+
+1. une station de métro ou de tram à moins de 250 m (c'est la distance médiane des
+   carreaux à kebab) ;
+2. une forte densité, de l'ordre de 15 000 habitants au km² ou plus ;
+3. un niveau de vie modeste, autour de 20 000 € par an et par habitant ;
+4. une part élevée de 25-39 ans ;
+5. un habitat ancien du centre plutôt qu'un grand ensemble de logements sociaux.
+
+**Les emplacements les plus favorables.** Nous avons retenu les carreaux sans kebab connu
+auxquels le modèle donne la plus forte probabilité. Tous se trouvent dans le centre de
+Marseille, sauf un à Aubagne :
+
+- près de la station de tram Canebière-Capucins (1er), probabilité de 58 % ;
+- près de la station de métro Joliette (2e), 58 % ;
+- près de la station de tram Jean-Martin (5e), 47 % ;
+- près de la station de métro Désirée-Clary (3e), 46 % ;
+- près de la station de métro Jules-Guesde (3e), 45 % ;
+- près de la station de métro Baille (5e), 45 % ;
+- au centre-ville d'Aubagne, près de l'arrêt de tram Centre-ville Voltaire, 36 %.
+
+À titre de comparaison, la probabilité médiane des carreaux qui ont déjà un kebab est de 8 %.
+
+**Notre recommandation.** Ces emplacements ont un défaut : la plupart sont à moins de 200 m
+d'un kebab existant, car ils ressemblent aux quartiers déjà bien pourvus. Le modèle ne tient
+pas compte de la concurrence. Il faut donc croiser la probabilité avec la distance au kebab
+le plus proche. Les deux meilleurs compromis sont les abords de la station **Baille** (5e),
+à 430 m du kebab le plus proche, et de la station **Jules-Guesde** (3e), à 370 m. La carte 2D
+interactive permet de vérifier n'importe quel autre lieu en le survolant.
+
+Ces résultats restent indicatifs. Le modèle ne connaît ni les loyers commerciaux ni la
+fréquentation des rues, et un tiers seulement des kebabs réels figure dans notre base : un
+repérage sur le terrain reste indispensable avant toute décision.
+
 # 7. Retour et recommandations
 
 ## 7.1 Difficultés rencontrées
@@ -978,6 +1026,11 @@ presque sans kebab (H4). Comme Pearce et ses coauteurs l'avaient montré pour la
 Nouvelle-Zélande, l'association avec la pauvreté est forte, mais elle ne dit rien des causes :
 loyers commerciaux plus bas, clientèle de passage ou habitudes de consommation peuvent tous
 y contribuer. Quant au dicton de la gare (H5), nos données ne permettent pas de le trancher.
+
+À la question pratique, « où implanter un kebab ? », l'étude répond : au pied d'une station
+de métro ou de tram, dans un quartier dense, modeste et jeune du centre de Marseille. Les
+abords des stations Baille et Jules-Guesde combinent un environnement très favorable et une
+concurrence encore faible.
 
 Plus largement, cette méthode automatisée et reproductible pourrait suivre d'autres
 commerces (boulangeries, cafés de spécialité) et en faire des indicateurs de la

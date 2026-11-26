@@ -68,7 +68,7 @@ Décembre 2026
   - [6.1 Le modèle](#61-le-modèle)
   - [6.2 Ce qui explique la présence d'un kebab](#62-ce-qui-explique-la-présence-dun-kebab)
   - [6.3 Qualité du modèle](#63-qualité-du-modèle)
-  - [6.4 Explorer les résultats en 3D](#64-explorer-les-résultats-en-3d)
+  - [6.4 Tableaux de bord interactifs](#64-tableaux-de-bord-interactifs)
 - [7. Retour et recommandations](#7-retour-et-recommandations)
   - [7.1 Difficultés rencontrées](#71-difficultés-rencontrées)
   - [7.2 Pistes d'amélioration](#72-pistes-damélioration)
@@ -81,45 +81,6 @@ Décembre 2026
   - [D. Scène 3D interactive](#d-scène-3d-interactive)
   - [E. Kebabs par arrondissement de Marseille](#e-kebabs-par-arrondissement-de-marseille)
 
-### Liste des figures
-
-| N° | Titre | Section |
-|---|---|---|
-| 1 | Distance au fast-food le plus proche en Nouvelle-Zélande (Pearce et al., 2007) | 1.4 |
-| 2 | Les kebabs de la métropole | 4.1 |
-| 3 | Les kebabs à Marseille, zoom sur l'hypercentre | 4.1 |
-| 4 | Nombre de kebabs par carreau de 200 m | 4.2 |
-| 5 | Carte de chaleur des kebabs à Marseille | 4.2 |
-| 6 | Nombre de kebabs pour 10 000 habitants | 4.3 |
-| 7 | Niveau de vie et implantation des kebabs à Marseille | 5.1 |
-| 8 | Corrélations entre kebabs et caractéristiques des carreaux | 5.3 |
-| 9 | Jeunes adultes et implantation des kebabs à Marseille | 5.4 |
-| 10 | Âge des habitants des carreaux avec et sans kebab | 5.4 |
-| 11 | Gares, stations et kebabs à Marseille | 5.6 |
-| 12 | Isochrones à pied autour de la gare Saint-Charles | 5.6 |
-| 13 | Ce qui explique la présence d'un kebab (modèle) | 6.2 |
-| 14 | Diagramme de Gantt prévisionnel | Annexe A |
-| 15 | La scène 3D sur Marseille | Annexe D |
-| 16 | L'isochrone en mouvement dans la scène 3D | Annexe D |
-| 17 | La simulation dans la scène 3D | Annexe D |
-
-### Liste des tableaux
-
-| N° | Titre | Section |
-|---|---|---|
-| 1 | Sources de données mobilisées | 3.2 |
-| 2 | Base finale des kebabs par source et fiabilité | 3.3 |
-| 3 | Test de regroupement des kebabs | 5.2 |
-| 4 | Carreaux avec et sans kebab à Marseille | 5.3 |
-| 5 | Taux de kebabs par groupe d'arrondissements | 5.5 |
-| 6 | Distance des kebabs et des habitants aux gares | 5.6 |
-| 7 | Kebabs et habitants selon le temps de marche depuis Saint-Charles | 5.6 |
-| 8 | Effets estimés par le modèle | 6.2 |
-| 9 | Performances du modèle en validation croisée | 6.3 |
-| 10 | Base des kebabs : description des colonnes | Annexe C |
-| 11 | Indicateurs des carreaux : calcul | Annexe C |
-| 12 | Kebabs par arrondissement de Marseille | Annexe E |
-
 <div class="saut-de-page" style="page-break-after: always;"></div>
 
 ## Résumé
@@ -128,17 +89,19 @@ Pourquoi trouve-t-on des kebabs à certains endroits de la métropole d'Aix-Mars
 et pas à d'autres, et que raconte cette carte du territoire ? Aucune liste officielle
 n'existant, nous avons construit notre propre base de 144 kebabs à partir d'OpenStreetMap et
 du répertoire SIRENE, puis nous l'avons croisée avec les carreaux de 200 m de l'Insee
-(Filosofi 2019) et avec les gares et stations. Le résultat est net. Les kebabs sont deux fois
-plus regroupés que la population. Ils recherchent les quartiers denses et modestes où vivent
+(Filosofi 2019) et avec les gares et stations. Des tests par simulation de Monte-Carlo
+montrent que les kebabs sont deux fois plus regroupés que la population. Ils recherchent les quartiers denses et modestes où vivent
 de jeunes actifs, et surtout les abords du métro et du tram : 78 % des kebabs marseillais
 sont à moins de 500 m d'une station, contre 39 % des habitants. Notre régression logistique
 (AUC de 0,93) place le niveau de vie en tête, devant la densité et la desserte, et fait mieux
 que deux modèles plus complexes. La carte des kebabs redessine ainsi la fracture sociale de
 Marseille : un centre populaire très fourni, des quartiers Nord intermédiaires, un Sud aisé
-qui n'en compte presque pas. Une scène 3D animée permet de rejouer toute l'étude.
+qui n'en compte presque pas. Une carte 2D et une scène 3D interactives restituent l'étude.
 
 Mots-clés : kebab, analyse spatiale, Marseille, Aix-Marseille-Provence, données carroyées,
 Insee Filosofi, OpenStreetMap, SIRENE, gares, inégalités socio-spatiales.
+
+<div class="saut-de-page" style="page-break-after: always;"></div>
 
 ## Glossaire
 
@@ -146,14 +109,19 @@ Insee Filosofi, OpenStreetMap, SIRENE, gares, inégalités socio-spatiales.
 |---|---|
 | Agglomération | Dans cette étude, le territoire de la Métropole d'Aix-Marseille-Provence (92 communes) |
 | API | Service en ligne qu'un programme peut interroger pour récupérer des données |
+| AUC | Aire sous la courbe ROC : probabilité que le modèle classe un carreau à kebab au-dessus d'un carreau sans kebab |
 | Carreau Insee | Carré de 200 m de côté pour lequel l'Insee diffuse des statistiques |
 | EPCI | Établissement public de coopération intercommunale, ici la métropole |
 | Filosofi | Fichier de l'Insee sur les revenus et la pauvreté, issu des données fiscales |
 | Isochrone | Zone que l'on peut atteindre depuis un point en un temps donné, par exemple 10 minutes à pied |
+| Monte-Carlo (test de) | Test qui compare une valeur observée à sa distribution simulée sous l'hypothèse nulle |
 | NAF | Nomenclature des activités françaises (56.10C correspond à la restauration rapide) |
+| Odds ratio | Rapport des chances : facteur par lequel une variable multiplie les chances d'un événement |
 | OSM | OpenStreetMap, carte collaborative et libre |
+| p-valeur | Probabilité d'observer un résultat au moins aussi extrême si l'hypothèse nulle est vraie |
 | SIRENE | Répertoire de l'Insee qui recense les entreprises et leurs établissements |
 | SIRET | Numéro unique d'un établissement, à 14 chiffres |
+| Validation croisée | Évaluation d'un modèle sur des données qui n'ont pas servi à l'estimer |
 
 <div class="saut-de-page" style="page-break-after: always;"></div>
 
@@ -166,8 +134,7 @@ vidéo des Échos, « Ce que la carte des kebabs révèle de Paris », a montré
 répartition dans la capitale reflète ses fractures sociales. Sur internet, un dicton fait
 aussi débat : « plus c'est près de la gare, moins le kebab est bon ».
 
-L'idée nous a plu, et nous avons voulu la transposer à l'agglomération marseillaise, que nous
-prenons ici au sens de la Métropole d'Aix-Marseille-Provence : 92 communes, environ
+Nous transposons cette démarche à l'agglomération marseillaise, entendue ici au sens de la Métropole d'Aix-Marseille-Provence : 92 communes, environ
 1,9 million d'habitants et 3 150 km². Le terrain s'y prête, tant il est contrasté. Marseille
 (886 000 habitants, 16 arrondissements) est dense et coupée entre ses quartiers Nord et Sud.
 Aix-en-Provence est plutôt aisée. L'étang de Berre et Fos-sur-Mer forment des pôles
@@ -180,7 +147,9 @@ industriels, et tout autour s'étendent des communes périurbaines ou rurales.
 
 ## 1.3 Hypothèses de départ
 
-Nous sommes partis de cinq hypothèses, que la suite du rapport met à l'épreuve une à une.
+Cinq hypothèses de travail guident l'étude. Chacune est ensuite traduite en un test
+statistique, formulé par une hypothèse nulle $H_0$ et une hypothèse alternative $H_a$, au
+seuil de signification $\alpha = 5\ \%$.
 
 - **H1.** Les kebabs ne sont pas répartis au hasard : ils se concentrent dans quelques zones,
   centres-villes et axes passants, et davantage à Marseille qu'ailleurs.
@@ -199,20 +168,14 @@ and Access to Fast-Food Retailing: A National Study*, de Pearce, Blakely, Witten
 publié en 2007 dans l'*American Journal of Preventive Medicine*.
 
 **Objectif.** Les auteurs se demandent si, en Nouvelle-Zélande, les fast-foods sont plus
-faciles d'accès dans les quartiers défavorisés, et si ce lien diffère de celui observé pour
-les commerces qui vendent une alimentation plus saine. La question vient de la santé
-publique : l'obésité y est deux fois plus fréquente dans les quartiers les plus pauvres, et
-l'environnement alimentaire pourrait en être l'une des causes.
+faciles d'accès dans les quartiers défavorisés, où l'obésité est deux fois plus fréquente.
 
-**Méthode.** Les auteurs ont obtenu la liste de tous les fast-foods du pays auprès des
-74 collectivités chargées des contrôles d'hygiène, puis l'ont vérifiée avec l'annuaire :
-2 930 établissements, dont 474 appartiennent à des chaînes multinationales. Pour chacun des
-38 350 îlots de recensement (environ 100 habitants chacun), ils calculent la distance par la
-route entre le centre de population de l'îlot et le fast-food le plus proche. Les îlots sont
-classés en dix groupes selon un indice de défavorisation construit à partir du recensement
-(revenus, chômage, accès à une voiture, statut d'occupation du logement…). Les distances
-médianes des dix groupes sont comparées par une analyse de variance, en séparant zones
-urbaines et rurales, puis à densité de population égale.
+**Méthode.** Ils recensent les 2 930 fast-foods du pays auprès des services d'hygiène, dont
+474 appartiennent à des chaînes multinationales. Pour chacun des 38 350 îlots de recensement
+(environ 100 habitants), ils calculent la distance par la route au fast-food le plus proche.
+Les îlots sont classés en dix groupes selon un indice de défavorisation (revenus, chômage,
+accès à une voiture, logement), et les distances médianes des groupes sont comparées par une
+analyse de variance, en zone urbaine et rurale, puis à densité de population égale.
 
 **Résultats.** La distance médiane au fast-food le plus proche passe de 1 545 m dans les
 quartiers les plus favorisés à 742 m dans les plus défavorisés : elle est au moins deux fois
@@ -225,23 +188,15 @@ campagne, où les îlots les plus pauvres sont aussi les plus isolés.
 *Figure 1 : distance médiane au fast-food le plus proche selon le niveau de défavorisation du
 quartier, en Nouvelle-Zélande (d'après Pearce et al., 2007, tableau 1).*
 
-Nous avons retenu ce graphique parce qu'il résume tout l'article. Chaque point est la
-distance médiane d'un dixième des quartiers du pays, des plus favorisés (à gauche) aux plus
-défavorisés (à droite). Les trois courbes descendent : plus un quartier est défavorisé, plus
-le fast-food le plus proche est près. Les chaînes multinationales, moins nombreuses, sont
-toujours plus loin, mais elles suivent la même pente. Seul le premier dixième, le plus
-favorisé, fait un peu exception : ses fast-foods sont plus proches que ceux des deux groupes
-suivants.
+Ce graphique résume l'article : chaque point est la distance médiane d'un dixième des
+quartiers, des plus favorisés (à gauche) aux plus défavorisés (à droite). Les trois courbes
+descendent : plus un quartier est défavorisé, plus le fast-food le plus proche est près, y
+compris pour les chaînes multinationales, moins nombreuses et donc toujours plus loin.
 
-**Discussion.** Les auteurs avancent trois explications : une demande plus forte dans les
-quartiers défavorisés, une densité de population plus élevée (mais le lien demeure à densité
-égale) et des loyers commerciaux plus bas. Surtout, les supermarchés suivent exactement la
-même répartition. On ne peut donc pas parler d'un « ciblage » des quartiers pauvres par la
-restauration rapide : ce sont tous les commerces qui y sont plus proches. Les auteurs
-reconnaissent aussi que la distance au commerce le plus proche ne dit rien de ce que les
-habitants achètent réellement. D'autres travaux nuancent d'ailleurs ce résultat : à Glasgow,
-Macintyre et al. (2005) ne trouvent pas de lien aussi net entre pauvreté et restauration
-rapide.
+**Discussion.** Les auteurs avancent trois explications : une demande plus forte, une densité
+plus élevée et des loyers commerciaux plus bas. Les supermarchés suivant la même répartition,
+il ne s'agit pas d'un « ciblage » des quartiers pauvres par la restauration rapide. À
+Glasgow, Macintyre et al. (2005) ne trouvent d'ailleurs pas de lien aussi net.
 
 Cet article nous a donné trois réflexes, que l'on retrouvera plus loin : travailler à une
 échelle très fine (notre carreau de 200 m joue le rôle de leur îlot), mesurer les distances
@@ -274,8 +229,8 @@ présenté en annexe A.
 
 # 3. Méthodologie de collecte des données
 
-Première surprise du projet : aucune liste de kebabs n'existe en open data. Il a donc fallu
-construire la nôtre, en croisant plusieurs sources. Toute la collecte est écrite en Python et
+Aucune liste de kebabs n'existe en open data : nous avons donc construit la nôtre, en
+croisant plusieurs sources. Toute la collecte est écrite en Python et
 peut être relancée d'un bout à l'autre (annexe B).
 
 ## 3.1 Périmètre d'étude
@@ -364,12 +319,16 @@ exhaustive. Nous menons les analyses sur l'ensemble des kebabs, certains et prob
 nous vérifions que les résultats tiennent avec les seuls kebabs certains.
 
 Ce faible recouvrement permet aussi d'estimer le nombre réel de kebabs par la méthode de
-capture-recapture de Lincoln-Petersen :
-$\hat N = \frac{n_{OSM} \times n_{SIRENE}}{n_{commun}} = \frac{84 \times 74}{14} \approx 440$.
+capture-recapture de Lincoln-Petersen, issue de l'écologie. Si chaque source « capture » les
+kebabs indépendamment de l'autre, la part des kebabs d'OpenStreetMap retrouvés dans SIRENE
+estime la part de tous les kebabs couverte par SIRENE, soit $n_{commun}/n_{OSM} \approx n_{SIRENE}/N$.
+D'où l'estimateur :
+
+$$\hat N = \frac{n_{OSM} \times n_{SIRENE}}{n_{commun}} = \frac{84 \times 74}{14} \approx 440.$$
+
 Notre base couvrirait donc environ un tiers des kebabs de la métropole. Ce chiffre reste
-indicatif, car la méthode suppose que les deux sources sont indépendantes, ce qui est
-douteux : un kebab bien visible, avec « kebab » dans son nom, a plus de chances de figurer
-dans les deux.
+indicatif, car l'hypothèse d'indépendance est douteuse : un kebab bien visible, avec
+« kebab » dans son nom, a plus de chances de figurer dans les deux sources.
 
 ## 3.4 Gares et stations
 
@@ -467,8 +426,10 @@ est donc presque toujours nulle, ce qui orientera le choix du modèle.
 
 *Figure 5 : densité lissée des kebabs à Marseille.*
 
-La carte de chaleur lisse la position des kebabs sur environ 400 mètres, soit quelques
-minutes de marche. Elle fait ressortir un pôle unique et très marqué dans l'hypercentre, avec
+La carte de chaleur est une estimation de la densité par noyau gaussien. En un point $x$,
+elle additionne une « cloche » centrée sur chacun des $n$ kebabs $x_i$ :
+$\hat f(x) = \frac{1}{2\pi n h^2} \sum_{i=1}^{n} \exp\left(-\frac{\lVert x - x_i \rVert^2}{2h^2}\right)$,
+avec une largeur de bande $h \approx 400$ m, soit quelques minutes de marche. Elle fait ressortir un pôle unique et très marqué dans l'hypercentre, avec
 plus de 20 kebabs au km², et quelques pôles secondaires plus modestes, à Saint-Just et
 Malpassé au nord-est, et vers la Timone et Baille au sud-est.
 
@@ -516,11 +477,22 @@ moins un kebab, dont 74 à Marseille.
 
 ## 5.2 Les kebabs sont plus groupés que la population (H1)
 
-Une objection vient tout de suite : s'il y a beaucoup de kebabs au centre, c'est peut-être
-simplement parce que beaucoup de gens y habitent. Pour le vérifier, nous avons mesuré, pour chaque kebab, la distance qui le
-sépare du kebab le plus proche, puis nous avons comparé la moyenne obtenue avec ce que l'on
-observerait si les kebabs étaient placés au hasard là où vivent les habitants. Nous avons
-simulé 999 répartitions de ce type, en tirant les carreaux en proportion de leur population.
+S'il y a beaucoup de kebabs au centre, c'est peut-être simplement parce que beaucoup de gens
+y habitent. Le test doit donc comparer les kebabs non pas à une répartition uniforme, mais à
+la répartition de la population.
+
+- $H_0$ : les kebabs sont placés au hasard, chaque carreau ayant une probabilité
+  proportionnelle à son nombre d'habitants.
+- $H_a$ : les kebabs sont plus regroupés que ne le voudrait la population.
+
+La statistique de test est la distance moyenne au plus proche voisin,
+$\bar D = \frac{1}{n}\sum_{i=1}^{n} d_i$, où $d_i$ est la distance entre le kebab $i$ et le
+kebab le plus proche. Sa loi sous $H_0$ n'a pas d'expression simple : nous la simulons
+(méthode de Monte-Carlo) en tirant $B = 999$ répartitions de $n$ kebabs fictifs selon la
+population, et en calculant $\bar D^{(b)}$ pour chacune. La p-valeur est la part des
+simulations au moins aussi regroupées que la réalité :
+
+$$p = \frac{1 + \#\{b : \bar D^{(b)} \le \bar D_{obs}\}}{B + 1}.$$
 
 *Tableau 3 : distance moyenne entre un kebab et le kebab le plus proche*
 
@@ -530,17 +502,27 @@ simulé 999 répartitions de ce type, en tirant les carreaux en proportion de le
 | Marseille | 332 m | 575 m | 0,001 |
 
 Les kebabs sont deux fois plus proches les uns des autres que ne le voudrait la seule
-répartition des habitants. Aucune des 999 simulations n'atteint un tel regroupement, ce qui
-donne une p-valeur de 0,001, la plus petite possible avec ce nombre de tirages. H1 est donc
-confirmée : les kebabs se regroupent bien plus que les habitants.
+répartition des habitants. Aucune des 999 simulations n'atteint un tel regroupement, d'où
+$p = 1/1000 = 0{,}001$, la plus petite valeur possible avec ce nombre de tirages. On rejette
+$H_0$ : H1 est confirmée, les kebabs se regroupent bien plus que les habitants.
 
 ## 5.3 Corrélations avec les caractéristiques des carreaux (H2)
 
-Le nombre de kebabs par carreau est presque toujours nul et sa distribution est très
-déséquilibrée. Nous utilisons donc la corrélation de Spearman, qui repose sur le classement
-des valeurs et non sur les valeurs elles-mêmes, plutôt que celle de Pearson. Comme nous
-réalisons 14 tests (7 indicateurs sur 2 territoires), nous appliquons la correction de Holm,
-qui évite de trouver des liens significatifs par simple effet du hasard.
+Le nombre de kebabs par carreau est presque toujours nul et sa distribution très asymétrique.
+Nous utilisons donc la corrélation de Spearman plutôt que celle de Pearson : elle se calcule
+sur les rangs des valeurs et mesure un lien monotone, sans supposer de loi normale. Sans
+ex aequo, si $d_i$ est l'écart entre les rangs du carreau $i$ pour les deux variables,
+
+$$\rho_S = 1 - \frac{6\sum_{i=1}^{n} d_i^2}{n(n^2-1)}.$$
+
+Avec de nombreux ex aequo (tous les carreaux sans kebab), $\rho_S$ est calculé comme la
+corrélation de Pearson entre les rangs moyens. Pour chaque indicateur, on teste
+$H_0 : \rho_S = 0$ (pas de lien) contre $H_a : \rho_S \neq 0$.
+
+Comme nous réalisons $m = 14$ tests (7 indicateurs sur 2 territoires), le risque de trouver
+un lien par hasard augmente. La correction de Holm le contrôle : les p-valeurs sont rangées
+par ordre croissant $p_{(1)} \le \dots \le p_{(m)}$, et l'on rejette $H_0$ tant que
+$p_{(k)} \le \alpha/(m-k+1)$.
 
 ![Figure 8 : corrélations de Spearman](figures/fig07_correlations.png)
 
@@ -554,7 +536,12 @@ les carreaux aisés et âgés.
 Ces corrélations restent toutefois faibles, la plus forte atteignant 0,19. Ce n'est pas
 étonnant : entre 97 et 99 % des carreaux n'ont aucun kebab, ce qui réduit mécaniquement les
 coefficients. La comparaison directe entre carreaux avec et sans kebab est plus parlante.
-Toutes les différences présentées ci-dessous sont significatives (test de Mann-Whitney).
+Nous la testons avec le test de Mann-Whitney, qui compare deux groupes sans supposer de loi
+normale. Sa statistique compte, parmi toutes les paires formées d'un carreau avec kebab $i$ et
+d'un carreau sans kebab $j$, celles où le premier a la valeur la plus élevée :
+$U = \sum_{i}\sum_{j} \mathbf{1}(x_i > y_j)$, les égalités comptant pour moitié. Sous
+$H_0$ (même distribution dans les deux groupes), $U$ vaut en moyenne $n_1 n_2 / 2$. Toutes les
+différences du tableau 4 sont significatives au seuil de 5 %.
 
 *Tableau 4 : valeurs médianes des carreaux avec et sans kebab, à Marseille*
 
@@ -575,8 +562,13 @@ souvent dégradé.
 Reste un piège. Densité, pauvreté et proximité des gares augmentent toutes à mesure que l'on
 se rapproche du centre-ville. Ces indicateurs sont donc liés entre eux,
 et chaque corrélation reflète en partie la même opposition entre centre et périphérie. Pour
-isoler l'effet propre de chacun, nous avons calculé à Marseille des corrélations partielles,
-c'est-à-dire à distance égale du Vieux-Port. Elles diminuent nettement mais restent
+isoler l'effet propre de chacun, nous avons calculé à Marseille des corrélations partielles
+à distance égale du Vieux-Port $z$. La corrélation partielle entre $x$ et $y$ est la
+corrélation qui subsiste une fois retiré ce que chacune doit à $z$ :
+
+$$\rho_{xy \cdot z} = \frac{\rho_{xy} - \rho_{xz}\,\rho_{yz}}{\sqrt{(1-\rho_{xz}^2)(1-\rho_{yz}^2)}}.$$
+
+Calculées sur les rangs, elles diminuent nettement mais restent
 significatives pour le niveau de vie (-0,12), la pauvreté (0,12), la proximité des gares
 (-0,11) et la densité (0,09). En revanche, le lien avec le logement social disparaît presque
 (0,04). H2 tient donc pour la pauvreté, la densité et l'âge, mais pas pour
@@ -614,10 +606,17 @@ démêler.
 
 ## 5.5 Fractures Nord-Sud et centre-périphérie à Marseille (H4)
 
-Pour tester ces fractures, nous comparons le nombre de kebabs par habitant entre groupes
-d'arrondissements à l'aide d'un test binomial exact. L'idée est simple : si les kebabs
-suivaient la population, chaque groupe d'arrondissements aurait une part des kebabs égale à
-sa part des habitants.
+Pour tester ces fractures, nous comparons le nombre de kebabs par habitant entre deux groupes
+d'arrondissements A et B à l'aide d'un test binomial exact. Soit $n$ le nombre total de kebabs
+des deux groupes, $X$ le nombre situé dans A, et $\pi_0$ la part des habitants des deux groupes
+qui vivent dans A.
+
+- $H_0$ : les kebabs suivent la population, donc $X \sim \mathcal{B}(n, \pi_0)$.
+- $H_a$ : la part des kebabs de A diffère de sa part des habitants ($\pi \neq \pi_0$).
+
+La p-valeur (bilatérale) additionne les probabilités
+$P(X = k) = \binom{n}{k}\pi_0^k(1-\pi_0)^{n-k}$ de tous les résultats $k$ au plus aussi
+probables que celui observé.
 
 *Tableau 5 : kebabs pour 10 000 habitants selon les groupes d'arrondissements*
 
@@ -626,9 +625,9 @@ sa part des habitants.
 | Nord (13e-16e) et Sud-Est (7e-12e) | 0,92 contre 0,45 | 0,024 |
 | Centre (1er-6e) et Nord (13e-16e) | 2,17 contre 0,92 | < 0,001 |
 
-Les deux écarts sont significatifs. Les quartiers Nord comptent deux fois plus de kebabs par
-habitant que le Sud et l'Est, et le centre en compte plus de deux fois plus que le Nord. H4 se
-vérifie : la carte des kebabs suit le gradient social de Marseille, avec un centre populaire
+Les deux écarts sont significatifs : on rejette $H_0$ dans les deux cas. Les quartiers Nord
+comptent deux fois plus de kebabs par habitant que le Sud et l'Est, et le centre en compte
+plus de deux fois plus que le Nord. H4 se vérifie : la carte des kebabs suit le gradient social de Marseille, avec un centre populaire
 et des quartiers Nord plus pauvres que le Sud aisé. C'est une association, pas une relation
 de cause à effet.
 
@@ -644,11 +643,16 @@ peu.
 
 *Figure 11 : gares, stations de métro, arrêts de tram et kebabs à Marseille.*
 
-Pour le vérifier, nous mesurons la distance de chaque kebab à la gare ou à la station la
-plus proche, et nous la comparons à celle qu'auraient des kebabs placés au hasard chez les
-habitants (999 simulations, comme pour le test de la section 5.2). Nous testons deux
-définitions de la gare, car c'est un choix qui peut changer le résultat : les gares SNCF
-seules, puis toutes les stations.
+Pour le vérifier, nous reprenons le test de Monte-Carlo de la section 5.2 avec une autre
+statistique : la distance médiane entre un kebab et la gare la plus proche.
+
+- $H_0$ : les kebabs sont placés au hasard selon la population, et ne sont donc pas plus
+  proches des gares que les habitants.
+- $H_a$ : les kebabs sont plus proches des gares que ne le voudrait la population.
+
+La p-valeur se calcule comme en 5.2, sur 999 simulations. Nous testons deux définitions de
+la gare, car ce choix peut changer le résultat : les gares SNCF seules, puis toutes les
+stations.
 
 *Tableau 6 : distance des kebabs et des habitants à la gare la plus proche, à Marseille*
 
@@ -689,56 +693,54 @@ nuance : un seul kebab se trouve à moins de 5 minutes de la gare. Saint-Charles
 sur une butte, entourée de voies ferrées et de bâtiments universitaires. Les kebabs se
 concentrent plutôt entre 10 et 15 minutes de marche, en descendant vers Noailles, Belsunce
 et la Canebière. Ce n'est pas le quai qui attire les kebabs, c'est le quartier
-commerçant qui s'étend en contrebas. La scène 3D (section 6.4) rejoue cette marche minute
+commerçant qui s'étend en contrebas. La scène 3D (annexe D) rejoue cette marche minute
 par minute.
 
 ## 5.7 Le dicton de la gare (H5)
 
 Le dicton « plus c'est près de la gare, moins le kebab est bon » ne peut pas être testé avec
-nos données, car nous ne disposons d'aucune mesure de la qualité des kebabs. OpenStreetMap et
-SIRENE ne contiennent pas de notes. Les notes Google, utilisées par ceux qui ont tenté de
-tester ce dicton, ne sont accessibles que par une API payante, et leur collecte automatique
-est encadrée par les conditions d'utilisation du service. Un programmeur l'a fait à Paris en
-2025 (Pae, 2025) : sur 400 kebabs, la corrélation entre la note Google et la distance à la
-gare la plus proche n'est que de 0,09, et elle tombe à 0,001 sans les stations de métro.
-L'auteur conclut lui-même que le lien est trop faible pour confirmer le dicton.
+nos données : OpenStreetMap et SIRENE ne contiennent aucune mesure de la qualité. Les notes
+Google ne sont accessibles que par une API payante, encadrée par des conditions
+d'utilisation. À Paris, Pae (2025) a mesuré sur 400 kebabs une corrélation de 0,09 seulement
+entre la note Google et la distance à la gare, trop faible pour confirmer le dicton.
 
-Si ces notes étaient disponibles, le protocole serait le suivant. Pour chaque kebab, on
-relèverait la note moyenne et le nombre d'avis. On mesurerait la distance à pied à la gare
-la plus proche, plutôt que la distance à vol d'oiseau. On relierait ensuite la note à cette
-distance, en tenant compte du nombre d'avis, car un kebab qui n'a que trois avis peut avoir
-une note extrême par hasard. Il faudrait aussi tester un effet de seuil : la qualité pourrait
-baisser seulement dans les toutes premières centaines de mètres autour de la gare.
-
-Nos résultats éclairent tout de même le débat. Si les kebabs se pressent près des stations,
-c'est pour leur clientèle de passage, et un client de passage revient rarement : en théorie,
-le commerçant a moins de raisons de soigner sa cuisine. C'est peut-être de là que vient le
-dicton. Mais sans mesure de la qualité, cela reste une intuition.
+Avec ces notes, le protocole serait le suivant : relier la note moyenne de chaque kebab à sa
+distance à pied à la gare la plus proche, en pondérant par le nombre d'avis (une note fondée
+sur trois avis est peu fiable), et tester un éventuel effet de seuil dans les premières
+centaines de mètres. H5 reste donc une question ouverte.
 
 # 6. Modélisation
 
-Les kebabs se trouvent donc dans des quartiers denses, modestes, jeunes et bien desservis. Le
-problème, c'est que tout cela va ensemble : à Marseille, un quartier dense est souvent pauvre
-et proche du métro. Alors, qu'est-ce qui compte vraiment ? La jeunesse des habitants, leur
-revenu, la station au coin de la rue ? Pour démêler ces effets, il faut un modèle qui mesure
-chacun d'eux, les autres étant fixés.
+Les kebabs se trouvent donc dans des quartiers denses, modestes, jeunes et bien desservis.
+Mais ces caractéristiques vont ensemble : à Marseille, un quartier dense est souvent pauvre et
+proche du métro. Pour mesurer l'effet propre de chacune, les autres étant fixées, il faut un
+modèle multivarié.
 
 ## 6.1 Le modèle
 
-Nous avons choisi une régression logistique, d'abord parce qu'elle se lit facilement ; la
-section 6.3 montre qu'elle est aussi la plus performante. Pour chaque carreau de 200 mètres, elle estime la
-probabilité qu'il contienne au moins un kebab, en fonction de sept caractéristiques : la
-densité de population, le niveau de vie moyen, la part de logements sociaux, la part des
-25-39 ans, la part des 65 ans et plus, la distance à la station la plus proche, et le fait
-que le carreau soit situé à Marseille ou non. Le taux de pauvreté n'est pas retenu, car il
-est presque l'inverse du niveau de vie et les deux ensemble rendraient les effets difficiles
-à lire. Nous avons vérifié que les autres variables ne sont pas trop liées entre elles.
+La variable à expliquer est binaire : $Y_i = 1$ si le carreau $i$ contient au moins un kebab,
+$0$ sinon. Nous utilisons donc une régression logistique, qui modélise la probabilité
+$p_i = P(Y_i = 1)$ par
 
-Le modèle porte sur les 9 790 carreaux de la métropole dont les données sont réelles, dont
-110 contiennent un kebab. Pour comparer les effets entre eux, chaque variable est exprimée en
-écarts-types : l'effet indiqué est celui d'une hausse « typique » de la variable. Il se lit
-comme un multiplicateur des chances d'avoir un kebab : 2 signifie des chances doublées,
-0,5 des chances divisées par deux.
+$$\ln\left(\frac{p_i}{1-p_i}\right) = \beta_0 + \beta_1 z_{i1} + \dots + \beta_7 z_{i7},$$
+
+où le rapport $p_i/(1-p_i)$ représente les « chances » d'avoir un kebab. Les sept variables
+explicatives sont la densité de population (en logarithme), le niveau de vie moyen, la part
+de logements sociaux, la part des 25-39 ans, la part des 65 ans et plus, la distance à la
+station la plus proche (en logarithme) et le fait que le carreau soit situé à Marseille. Le
+taux de pauvreté n'est pas retenu : très corrélé au niveau de vie ($\rho_S = -0{,}69$), il
+rendrait les effets instables et difficiles à lire.
+
+Les coefficients sont estimés par maximum de vraisemblance sur les 9 790 carreaux dont les
+données sont réelles, dont 110 contiennent un kebab. Les variables sont centrées-réduites,
+$z_{ij} = (x_{ij} - \bar x_j)/s_j$, pour que leurs effets soient comparables. L'odds ratio
+$OR_j = e^{\beta_j}$ est alors le facteur par lequel une hausse d'un écart-type de la variable
+$j$ multiplie les chances d'avoir un kebab, les autres variables étant fixées : 2 signifie des
+chances doublées, 0,5 des chances divisées par deux. La significativité de chaque effet est
+testée par le test de Wald, de $H_0 : \beta_j = 0$ (soit $OR_j = 1$) contre
+$H_a : \beta_j \neq 0$, avec la statistique $W = \hat\beta_j / \widehat{se}(\hat\beta_j)$, qui
+suit une loi normale centrée réduite sous $H_0$. L'intervalle de confiance à 95 % de l'odds
+ratio est $\exp\left(\hat\beta_j \pm 1{,}96\,\widehat{se}(\hat\beta_j)\right)$.
 
 ## 6.2 Ce qui explique la présence d'un kebab
 
@@ -749,25 +751,23 @@ comme un multiplicateur des chances d'avoir un kebab : 2 signifie des chances do
 
 *Tableau 8 : effets estimés par le modèle*
 
-| Caractéristique du carreau | Hausse d'un écart-type | Effet sur les chances d'avoir un kebab |
-|---|---|---|
-| Niveau de vie moyen | + 5 500 € par an | divisées par près de 4 (x 0,27) |
-| Densité de population | x 2,5 habitants | multipliées par 2,3 |
-| Distance à la station la plus proche | x 2,7 en distance | divisées par 2,3 (x 0,44) |
-| Part des 25-39 ans | + 7,5 points | multipliées par 1,9 |
-| Part des 65 ans et plus | + 11 points | multipliées par 1,8 |
-| Part de logements sociaux | + 23 points | divisées par 1,9 (x 0,54) |
-| Carreau situé à Marseille | | non significatif (x 0,79) |
+| Caractéristique du carreau | Hausse d'un écart-type | Odds ratio | IC à 95 % | p-valeur |
+|---|---|---|---|---|
+| Niveau de vie moyen | + 5 500 € par an | 0,27 | [0,19 ; 0,38] | < 0,001 |
+| Densité de population | x 2,5 habitants | 2,28 | [1,80 ; 2,89] | < 0,001 |
+| Distance à la station la plus proche | x 2,7 en distance | 0,44 | [0,34 ; 0,56] | < 0,001 |
+| Part des 25-39 ans | + 7,5 points | 1,88 | [1,39 ; 2,53] | < 0,001 |
+| Part des 65 ans et plus | + 11 points | 1,76 | [1,20 ; 2,60] | 0,004 |
+| Part de logements sociaux | + 23 points | 0,54 | [0,42 ; 0,69] | < 0,001 |
+| Carreau situé à Marseille | oui / non | 0,79 | [0,62 ; 1,00] | 0,050 (ns) |
 
-La réponse est claire, et elle nous a un peu surpris : le facteur le plus fort n'est ni la
-densité ni la gare, c'est le niveau de vie. À densité, âge et desserte égaux, les kebabs
-évitent les quartiers aisés.
-Une hausse de 5 500 euros du niveau de vie moyen divise par près de quatre les chances de trouver un
-kebab. Viennent ensuite la densité de population et la proximité d'une station, qui
+Le facteur le plus fort n'est ni la densité ni la gare, mais le niveau de vie : à densité,
+âge et desserte égaux, les kebabs évitent les quartiers aisés. Une hausse de 5 500 euros du
+niveau de vie moyen divise par près de quatre les chances de trouver un kebab. Viennent ensuite la densité de population et la proximité d'une station, qui
 traduisent le besoin d'une clientèle nombreuse et de passage. Les jeunes adultes comptent
 aussi, mais moins : une part plus forte de 25-39 ans multiplie les chances par 1,9.
 
-Deux résultats nous ont d'abord étonnés. À revenu égal, le logement social réduit les
+Deux résultats appellent un commentaire. À revenu égal, le logement social réduit les
 chances d'avoir un kebab. Ce n'est pas contradictoire avec le reste : les kebabs s'installent
 dans les quartiers modestes du centre ancien, où l'on se loge dans le parc privé, et non dans
 les grands ensembles, souvent conçus sans rez-de-chaussée commerçants. L'effet positif des
@@ -781,8 +781,8 @@ pauvreté, réseau de métro et de tram), et non par un effet propre à la ville
 restent les mêmes lorsque l'on ne garde que les kebabs certains, ce qui montre qu'ils ne
 dépendent pas de notre classement des kebabs probables.
 
-Prudence cependant : le modèle mesure des associations, pas des causes : un
-kebab ne s'installe pas parce que les habitants sont pauvres, mais peut-être parce que les
+Le modèle mesure toutefois des associations, pas des causes : un kebab ne s'installe pas
+nécessairement parce que les habitants sont pauvres, mais peut-être parce que les
 loyers commerciaux y sont plus bas, ou parce que la clientèle de passage y est nombreuse. De
 plus, le modèle ne tient pas compte du fait que des carreaux voisins se ressemblent (on parle
 d'autocorrélation spatiale), ce qui peut rendre les intervalles de confiance un peu trop
@@ -791,8 +791,20 @@ d'autocorrélation spatiale), ce qui peut rendre les intervalles de confiance un
 ## 6.3 Qualité du modèle
 
 Pour juger le modèle, nous le testons sur des carreaux qu'il n'a pas vus pendant son
-apprentissage : c'est la validation croisée. Les carreaux sont répartis en cinq groupes ; le
-modèle apprend sur quatre et prédit le cinquième, et l'opération est répétée 10 fois.
+estimation : c'est la validation croisée. Les carreaux sont répartis en cinq groupes de même
+proportion de kebabs (validation stratifiée) ; le modèle est estimé sur quatre groupes et
+prédit le cinquième, chaque groupe servant tour à tour de test. L'ensemble est répété 10 fois.
+
+Deux familles d'indicateurs sont calculées. L'AUC (aire sous la courbe ROC) ne dépend
+d'aucun seuil : c'est la probabilité que le modèle attribue une probabilité plus élevée à un
+carreau à kebab tiré au hasard qu'à un carreau sans kebab tiré au hasard. Elle vaut 0,5 pour
+un modèle qui tirerait au hasard et 1 pour un modèle parfait. Les autres indicateurs exigent
+de choisir un seuil au-delà duquel un carreau est déclaré « à kebab » ; il est fixé sur
+l'échantillon d'apprentissage, au niveau qui maximise le F1-score. Avec $VP$ les vrais positifs,
+$FP$ les faux positifs et $FN$ les faux négatifs :
+
+$$\text{Précision} = \frac{VP}{VP+FP}, \qquad \text{Rappel} = \frac{VP}{VP+FN}, \qquad
+F_1 = \frac{2 \times \text{Précision} \times \text{Rappel}}{\text{Précision} + \text{Rappel}}.$$
 
 *Tableau 9 : performances du modèle en validation croisée*
 
@@ -801,8 +813,7 @@ modèle apprend sur quatre et prédit le cinquième, et l'opération est répét
 | Modèle complet | 0,93 | 0,22 | 18 % | 31 % |
 | Densité de population seule | 0,88 | 0,13 | 8 % | 29 % |
 
-L'AUC mesure la capacité du modèle à classer les carreaux : elle vaut 0,5 pour un modèle qui
-tirerait au hasard et 1 pour un modèle parfait. Avec 0,93, notre modèle distingue très bien
+Avec une AUC de 0,93, notre modèle distingue très bien
 les carreaux qui ont un kebab de ceux qui n'en ont pas. Il fait nettement mieux que la seule
 densité de population (0,88), ce qui confirme que le revenu, l'âge et les stations apportent
 une information réelle.
@@ -816,14 +827,14 @@ vrais emplacements de kebabs absents de notre base, qui n'en couvre qu'environ u
 (section 3.3). Le modèle est donc bon pour repérer les quartiers favorables aux kebabs, mais
 il ne permet pas de dire dans quelle rue précise un kebab s'installera.
 
-Pourquoi ne pas avoir pris un modèle plus puissant ? Nous avons essayé. Avec exactement le
-même protocole, une forêt aléatoire obtient une AUC de 0,916 et un gradient boosting 0,914,
+Nous avons aussi comparé le modèle à deux méthodes plus souples. Avec exactement le même
+protocole, une forêt aléatoire obtient une AUC de 0,916 et un gradient boosting 0,914,
 contre 0,932 pour la régression logistique. Avec sept variables et seulement 110 carreaux à
 kebab, les modèles plus souples manquent d'exemples pour trouver des interactions utiles, et
 ils finissent par apprendre du bruit. Nous gardons donc le modèle le plus simple, qui est
 aussi le seul dont on peut lire chaque effet.
 
-Il est enfin instructif de regarder où il se trompe. Sur des carreaux qu'il n'a pas vus,
+Reste à voir où il se trompe. Sur des carreaux qu'il n'a pas vus,
 91 % des kebabs tombent dans les 20 % de carreaux qu'il juge les plus probables. Les autres
 sont ses vrais ratés : un kebab à Ensuès-la-Redonne, deux à La Ciotat, deux dans le sud du
 8e arrondissement, loin du métro, un dans la zone commerciale de Vitrolles. Ces ratés ne
@@ -831,64 +842,47 @@ tombent pas au hasard. Plusieurs sont en bord de mer ou en zone d'activité, où
 vient d'ailleurs, touristes ou acheteurs, alors que nos données ne décrivent que les
 habitants. C'est la principale limite du modèle, et une piste d'amélioration (section 7.2).
 
-## 6.4 Explorer les résultats en 3D
+## 6.4 Tableaux de bord interactifs
 
-Pour rendre ces résultats lisibles par tous, nous avons réuni toutes les couches de l'étude
-dans une scène 3D interactive, consultable dans un navigateur :
-[coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_3d.html](https://coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_3d.html). Chaque carreau de 200 m y devient une colonne dont la
-hauteur donne le nombre d'habitants et la couleur leur niveau de vie ; les kebabs sont des
-colonnes dorées que l'on peut survoler. Une visite guidée en huit étapes reprend nos
-hypothèses, de la fracture Nord-Sud jusqu'au modèle. L'une d'elles anime l'isochrone :
-57 piétons sortent ensemble de la gare Saint-Charles et marchent vers les kebabs voisins par
-les vraies rues (itinéraires Valhalla), pendant que les rames du métro et du tram roulent
-sur leurs tracés réels ; un compteur égrène les minutes et les terrasses de 5, 10 et
-15 minutes s'allument au passage. Une autre étape est une simulation : les 144 kebabs
-quittent leur adresse pour se poser au hasard, comme la population, puis reviennent à leur
-place. Le résultat des tests des sections 5.2 et 5.6 devient alors visible. Sur 1 000 tirages, la distance médiane entre un kebab et une station va de 960 à
-1 870 m, alors qu'elle n'est que de 327 m pour les vrais kebabs. Le relief peut
-enfin afficher la probabilité calculée par le modèle, avec les douze carreaux les plus
-favorables où nous ne connaissons aucun kebab, et les ratés du modèle. L'annexe D présente
-cette scène.
+Deux tableaux de bord interactifs, consultables dans un navigateur, restituent l'ensemble
+des résultats.
 
-Une version à plat complète la scène 3D, plus simple à lire en projection :
-[coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_2d.html](https://coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_2d.html).
-On y colore les carreaux selon le nombre de kebabs, les habitants, le niveau de vie ou la
-probabilité du modèle, avec les grandes rues et les noms des quartiers. Surtout, on peut
-cliquer n'importe où dans Marseille pour obtenir la zone atteignable à pied en 5, 10 et
-15 minutes, et superposer celles de plusieurs lieux : le centre, les facultés, le parc des
-expositions. Ces isochrones sont calculées par nos soins, avec un algorithme de plus court
-chemin (Dijkstra) sur le réseau piéton d'OpenStreetMap (77 443 carrefours), en marchant à
-5 km/h et deux fois moins vite dans les escaliers. Autour de la gare Saint-Charles, elles
-retrouvent les chiffres de Valhalla à 5 et 10 minutes (1 et 7 kebabs). La comparaison est
-parlante : 9 kebabs à 5 minutes de Noailles et 11 du Vieux-Port, mais aucun à 15 minutes des
+La **carte 2D**
+([coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_2d.html](https://coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_2d.html))
+colore les carreaux selon le nombre de kebabs, les habitants, le niveau de vie ou la
+probabilité du modèle, avec les rues, le métro, le tram et les gares. Un clic n'importe où
+dans Marseille affiche la zone atteignable à pied en 5, 10 et 15 minutes. Ces isochrones sont
+calculées par l'algorithme de plus court chemin de Dijkstra sur le réseau piéton
+d'OpenStreetMap (77 443 carrefours), à 5 km/h et deux fois moins vite dans les escaliers ;
+autour de Saint-Charles, elles retrouvent les chiffres de Valhalla (1 et 7 kebabs à 5 et
+10 minutes). On compte ainsi 9 kebabs à 5 minutes de Noailles, mais aucun à 15 minutes des
 campus de Luminy et de Saint-Jérôme.
+
+La **scène 3D**
+([coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_3d.html](https://coulibaly-abou.github.io/sae-kebabs-marseille/dashboard/kebabs_3d.html))
+représente chaque carreau par une colonne dont la hauteur donne le nombre d'habitants et la
+couleur le niveau de vie. Une visite guidée en huit étapes reprend les hypothèses ; l'une
+d'elles rejoue la simulation de Monte-Carlo, en déplaçant les 144 kebabs au hasard selon la
+population : sur 1 000 tirages, la distance médiane à une station va de 960 à 1 870 m, contre
+327 m pour les vrais kebabs. L'annexe D présente cette scène.
 
 # 7. Retour et recommandations
 
 ## 7.1 Difficultés rencontrées
 
-La première difficulté a été de trouver les kebabs eux-mêmes. Aucune base publique ne les
-recense, et le code d'activité de l'Insee (56.10C, restauration rapide) mélange kebabs,
-pizzerias, burgers et boulangeries. Nous avons donc croisé deux sources imparfaites, ce qui
-a demandé un long travail de nettoyage : faux positifs à écarter un par un, anciens
-exploitants restés actifs dans SIRENE au même local, règles d'appariement entre les deux
-sources. Malgré cela, la méthode de capture-recapture suggère que notre base ne couvre
-qu'environ un tiers des kebabs réels.
+La première difficulté a été de constituer la base des kebabs : aucune source publique ne
+les recense, et le code d'activité 56.10C de l'Insee mélange kebabs, pizzerias et burgers.
+Le croisement de deux sources imparfaites a exigé un long nettoyage (faux positifs, anciens
+exploitants, appariement), et notre base ne couvre sans doute qu'un tiers des kebabs réels.
 
-La deuxième difficulté tient aux données de l'Insee. Les carreaux de 200 m sont précieux,
-mais 62 % d'entre eux contiennent des valeurs estimées pour respecter le secret statistique.
-Nous avons dû les écarter, ce qui fait perdre une partie des zones peu peuplées. Ces
-données datent en outre de 2019, alors que nos kebabs sont recensés en 2026.
+La deuxième est statistique : moins de 2 % des carreaux contiennent un kebab. Les
+corrélations sont donc mécaniquement faibles, et un modèle peut paraître excellent en
+répondant « pas de kebab » partout. Nous avons donc privilégié des tests par simulation et
+des indicateurs adaptés aux classes déséquilibrées (AUC, F1 avec seuil optimisé).
 
-La troisième difficulté est statistique. Moins de 2 % des carreaux contiennent un kebab :
-les corrélations sont donc mécaniquement faibles, et un modèle peut paraître excellent en
-répondant « pas de kebab » partout. Il a fallu choisir des indicateurs adaptés (AUC, F1,
-seuil optimisé) et des tests par simulation plutôt que des tests classiques.
-
-Enfin, des difficultés plus pratiques : les serveurs d'OpenStreetMap saturent souvent, ce qui
-nous a conduits à prévoir plusieurs serveurs de secours et à mettre les réponses en cache ;
-et le choix de ce qu'est une « gare » (SNCF seule ou toutes les stations) change fortement
-les résultats, ce qui nous a obligés à tester les deux définitions.
+Enfin, des difficultés pratiques : les serveurs d'OpenStreetMap saturent souvent (serveurs
+de secours et mise en cache), et la définition d'une « gare » change fortement les résultats,
+ce qui nous a obligés à en tester deux.
 
 ## 7.2 Pistes d'amélioration
 
@@ -903,18 +897,12 @@ Plusieurs améliorations n'ont pas pu être réalisées, faute de temps ou de do
 - **Décrire la clientèle de passage.** Les ratés du modèle sont en bord de mer ou en zone
   commerciale. Des données sur le tourisme (hébergements, plages) ou sur les zones d'activité
   (base permanente des équipements de l'Insee) lui donneraient ce qui lui manque.
-- **Mesurer la fréquentation.** Nos résultats montrent l'importance des lieux de passage,
-  mais nous l'approchons seulement par la distance aux stations. Les comptages de
-  validations du métro et du tram, s'ils étaient publiés, mesureraient directement ce flux.
-- **Tenir compte de l'autocorrélation spatiale.** Des carreaux voisins se ressemblent. Un
-  modèle spatial, ou une validation croisée par blocs géographiques, donnerait des
-  intervalles de confiance plus justes.
-- **Suivre l'évolution dans le temps.** SIRENE donne la date de création de chaque
-  établissement : on pourrait voir si les kebabs suivent l'ouverture des nouvelles lignes
-  de tram, ou la transformation de certains quartiers.
-- **Comparer avec d'autres villes.** Toute la collecte est automatisée : il suffit de
-  changer le code du territoire dans la configuration pour refaire l'étude à Lyon,
-  Toulouse ou Lille, et voir si le « modèle marseillais » se retrouve ailleurs.
+- **Mesurer la fréquentation.** Les comptages de validations du métro et du tram
+  mesureraient directement le passage, que nous approchons par la distance aux stations.
+- **Tenir compte de l'autocorrélation spatiale.** Un modèle spatial, ou une validation
+  croisée par blocs géographiques, donnerait des intervalles de confiance plus justes.
+- **Comparer avec d'autres villes.** La collecte étant automatisée, il suffit de changer le
+  code du territoire pour refaire l'étude à Lyon, Toulouse ou Lille.
 
 # 8. Conclusion
 
@@ -939,11 +927,9 @@ Nouvelle-Zélande, l'association avec la pauvreté est forte, mais elle ne dit r
 loyers commerciaux plus bas, clientèle de passage ou habitudes de consommation peuvent tous
 y contribuer. Quant au dicton de la gare (H5), nos données ne permettent pas de le trancher.
 
-Ce travail ouvre une piste plus large. Le kebab n'est qu'un exemple : la même méthode,
-entièrement automatisée et reproductible, pourrait suivre d'autres commerces (boulangeries,
-salles de sport, cafés de spécialité) et en faire des indicateurs du changement des
-quartiers. Si l'arrivée de cafés de spécialité accompagne l'embourgeoisement d'un quartier,
-le recul de ses kebabs pourrait en être un signe tout aussi parlant.
+Plus largement, cette méthode automatisée et reproductible pourrait suivre d'autres
+commerces (boulangeries, cafés de spécialité) et en faire des indicateurs de la
+transformation des quartiers.
 
 # Bibliographie et sources
 

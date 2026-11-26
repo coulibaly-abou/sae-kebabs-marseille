@@ -37,9 +37,11 @@ BLEU = RGBColor(0x1F, 0x3A, 0x5F)
 md = (RAPPORT / "rapport.md").read_text(encoding="utf-8")
 
 # --- 1. Fichier Quarto ----------------------------------------------------------------
-qmd = md.replace('lang: fr\n---', 'lang: fr\nformat:\n  pdf:\n    toc: false\n    lof: true\n    lot: true\n'
-                 '    mainfont: "Times New Roman"\n'
-                 '  html:\n    embed-resources: true\n---', 1)
+# le Markdown n'a pas d'en-tête YAML (GitHub l'afficherait comme un tableau) : on l'ajoute ici
+ENTETE_QMD = ('---\ntitle: "Étude de l\'implantation des kebabs dans l\'agglomération marseillaise"\n'
+              'author: "Ayi Amavigan, Aboubakar Coulibaly"\ndate: "2026-2027"\nlang: fr\n'
+              'format:\n  html:\n    embed-resources: true\n---\n\n')
+qmd = ENTETE_QMD + md
 qmd = re.sub(r'<div class="saut-de-page"[^>]*></div>', "{{< pagebreak >}}", qmd)
 (RAPPORT / f"{NOM}.qmd").write_text(qmd, encoding="utf-8")
 print(f"-> rapport/{NOM}.qmd")

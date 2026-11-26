@@ -1,33 +1,31 @@
----
-title: "Étude de l'implantation des kebabs dans l'agglomération marseillaise"
-subtitle: "SAÉ 5.EMS.01 : Mener une étude statistique dans un domaine d'application"
-author: "Ayi Amavigan, Aboubakar Coulibaly"
-date: "2026-2027"
-lang: fr
----
-
+<p>
+<img src="figures/logo_upvd.png" alt="Université de Perpignan Via Domitia" height="80" align="left">
+<img src="figures/logo_iut.png" alt="IUT de Perpignan, Carcassonne, Narbonne" height="95" align="right">
+</p>
+<br clear="all">
 
 <div align="center">
 
-Université de Perpignan Via Domitia, IUT de Carcassonne<br>
+**Université de Perpignan Via Domitia · IUT de Carcassonne**<br>
 BUT Science des Données, 3e année
 
-<br><br><br>
+<br><br><br><br><br><br>
+
+---
 
 # Étude de l'implantation des kebabs dans l'agglomération marseillaise
 
-### Ce que la carte des kebabs révèle de la métropole Aix-Marseille-Provence
+*Ce que la carte des kebabs révèle de la métropole Aix-Marseille-Provence*
 
-<br>
+---
 
-*SAÉ 5.EMS.01 : Mener une étude statistique dans un domaine d'application*
+SAÉ 5.EMS.01 : Mener une étude statistique dans un domaine d'application
 
-<br><br>
+<br><br><br><br><br><br>
 
-Réalisé par Ayi Amavigan et Aboubakar Coulibaly<br>
+**Réalisé par Ayi Amavigan et Aboubakar Coulibaly**<br>
 Encadrant : Sébastien Pinel<br>
-Année universitaire 2026-2027<br>
-Décembre 2026
+Année universitaire 2026-2027 · Décembre 2026
 
 </div>
 
@@ -35,6 +33,8 @@ Décembre 2026
 
 ## Sommaire
 
+- [Liste des figures](#liste-des-figures)
+- [Liste des tableaux](#liste-des-tableaux)
 - [Résumé](#résumé)
 - [Glossaire](#glossaire)
 - [1. Introduction](#1-introduction)
@@ -80,6 +80,43 @@ Décembre 2026
   - [C. Dictionnaire des données](#c-dictionnaire-des-données)
   - [D. Scène 3D interactive](#d-scène-3d-interactive)
   - [E. Kebabs par arrondissement de Marseille](#e-kebabs-par-arrondissement-de-marseille)
+
+<div class="saut-de-page" style="page-break-after: always;"></div>
+
+## Liste des figures
+
+- **Figure 1** : distance médiane au fast-food le plus proche selon la défavorisation du quartier, Nouvelle-Zélande (section 1.4)
+- **Figure 2** : les kebabs de la métropole Aix-Marseille-Provence (section 4.1)
+- **Figure 3** : les kebabs à Marseille, avec un zoom sur l'hypercentre (section 4.1)
+- **Figure 4** : nombre de kebabs par carreau de 200 m à Marseille (section 4.2)
+- **Figure 5** : densité lissée des kebabs à Marseille (section 4.2)
+- **Figure 6** : nombre de kebabs pour 10 000 habitants, par commune et par arrondissement (section 4.3)
+- **Figure 7** : niveau de vie moyen par carreau et implantation des kebabs à Marseille (section 5.1)
+- **Figure 8** : corrélations de Spearman entre le nombre de kebabs et les indicateurs des carreaux (section 5.3)
+- **Figure 9** : part des 18-39 ans par carreau et implantation des kebabs à Marseille (section 5.4)
+- **Figure 10** : âge des habitants des carreaux avec et sans kebab, à Marseille (section 5.4)
+- **Figure 11** : gares, stations de métro, arrêts de tram et kebabs à Marseille (section 5.6)
+- **Figure 12** : zones atteignables à pied en 5, 10 et 15 minutes depuis la gare Saint-Charles (section 5.6)
+- **Figure 13** : effet de chaque caractéristique sur les chances d'avoir un kebab (section 6.2)
+- **Figure 14** : diagramme de Gantt prévisionnel du projet (30 heures, par tranches de 2 heures) (annexe A)
+- **Figure 15** : la scène 3D sur Marseille (annexe D)
+- **Figure 16** : l'isochrone en mouvement, à la 11e minute (annexe D)
+- **Figure 17** : l'étape de simulation (annexe D)
+
+## Liste des tableaux
+
+- **Tableau 1** : sources de données mobilisées (section 3.2)
+- **Tableau 2** : base finale des kebabs selon la source et la fiabilité (section 3.3)
+- **Tableau 3** : distance moyenne entre un kebab et le kebab le plus proche (section 5.2)
+- **Tableau 4** : valeurs médianes des carreaux avec et sans kebab, à Marseille (section 5.3)
+- **Tableau 5** : kebabs pour 10 000 habitants selon les groupes d'arrondissements (section 5.5)
+- **Tableau 6** : distance des kebabs et des habitants à la gare la plus proche, à Marseille (section 5.6)
+- **Tableau 7** : kebabs et habitants selon le temps de marche depuis la gare Saint-Charles (section 5.6)
+- **Tableau 8** : effets estimés par le modèle (section 6.2)
+- **Tableau 9** : performances du modèle en validation croisée (section 6.3)
+- **Tableau 10** : base des kebabs, description des colonnes (fichier kebabs.csv, 144 lignes) (annexe C)
+- **Tableau 11** : calcul des indicateurs des carreaux (annexe C)
+- **Tableau 12** : kebabs par arrondissement de Marseille (annexe E)
 
 <div class="saut-de-page" style="page-break-after: always;"></div>
 

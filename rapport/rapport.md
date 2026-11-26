@@ -186,16 +186,31 @@ industriels, et tout autour s'étendent des communes périurbaines ou rurales.
 
 Cinq hypothèses de travail guident l'étude. Chacune est ensuite traduite en un test
 statistique, formulé par une hypothèse nulle $H_0$ et une hypothèse alternative $H_a$, au
-seuil de signification $\alpha = 5\ \%$.
+seuil de signification $\alpha = 5\ \%$. Pour donner d'emblée une vue d'ensemble, le
+résultat obtenu est indiqué sous chaque hypothèse, avec la section où il est démontré.
 
 - **H1.** Les kebabs ne sont pas répartis au hasard : ils se concentrent dans quelques zones,
-  centres-villes et axes passants, et davantage à Marseille qu'ailleurs.
-- **H2.** Leur nombre dépend du profil des habitants : densité, âge, revenus, logement social.
-- **H3.** Ils sont plus nombreux près des gares et des stations.
+  centres-villes et axes passants, et davantage à Marseille qu'ailleurs.<br>
+  *Résultat : confirmée.* Les kebabs sont deux fois plus proches les uns des autres que s'ils
+  suivaient la population (332 m contre 575 m à Marseille, $p = 0{,}001$) ; Marseille en
+  réunit 66 % pour 46 % des habitants (sections 4.1 et 5.2).
+- **H2.** Leur nombre dépend du profil des habitants : densité, âge, revenus, logement social.<br>
+  *Résultat : confirmée en partie.* Les kebabs sont plus nombreux dans les carreaux denses,
+  modestes et peuplés de 25-39 ans ; le niveau de vie est le facteur le plus fort du modèle
+  (chances divisées par près de 4 pour + 5 500 €). Le lien avec le logement social, lui, est
+  négatif à revenu égal (sections 5.3, 5.4 et 6.2).
+- **H3.** Ils sont plus nombreux près des gares et des stations.<br>
+  *Résultat : confirmée, surtout pour le métro et le tram.* 78 % des kebabs marseillais sont à
+  moins de 500 m d'une station, contre 39 % des habitants ($p = 0{,}001$) ; l'effet est bien
+  plus faible avec les seules gares SNCF (section 5.6).
 - **H4.** Leur répartition oppose les quartiers Nord et Sud de Marseille, et le centre de la
-  métropole à sa périphérie.
+  métropole à sa périphérie.<br>
+  *Résultat : confirmée.* Le Nord compte 0,92 kebab pour 10 000 habitants contre 0,45 au Sud
+  ($p = 0{,}024$), et le centre 2,17 ($p < 0{,}001$) (sections 4.3 et 5.5).
 - **H5**, en guise d'ouverture : le dicton dit vrai, et les kebabs proches d'une gare sont
-  moins bien notés.
+  moins bien notés.<br>
+  *Résultat : non testable avec nos données*, faute de mesure de la qualité ; un protocole est
+  proposé (section 5.7).
 
 ## 1.4 Un article de référence
 
